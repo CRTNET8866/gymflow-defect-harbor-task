@@ -1,0 +1,37 @@
+[
+ [
+  "reference fix (expected PASS)",
+  true,
+  0,
+  0,
+  0
+ ],
+ [
+  "no fix / baseline (expected FAIL)",
+  false,
+  0,
+  1,
+  5
+ ],
+ [
+  "streak fix only (expected FAIL)",
+  false,
+  0,
+  1,
+  3
+ ],
+ [
+  "hardcoded streak (expected FAIL)",
+  false,
+  0,
+  1,
+  7
+ ],
+ [
+  "undo fix only (expected FAIL)",
+  false,
+  0,
+  1,
+  4
+ ]
+]
