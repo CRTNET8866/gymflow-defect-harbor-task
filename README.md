@@ -39,6 +39,20 @@ verifier's 5 targeted cases fail (as designed) until the defects are fixed.
   undo fix only (4) — all fail; reference fix passes
   (`docs/run_logs/mutation_results.json`).
 
+## Applying the reference solution
+
+In the harness, `bash solution/solve.sh` applies `solution/reference.patch` inside
+`/app`. To reproduce from a clone of this repository, run from the repository root:
+
+```
+git apply --directory=environment/app solution/reference.patch
+cp tests/cases/*.dart environment/app/test/_verify/
+cd environment/app && flutter test
+```
+
+The repository ships `.gitattributes` (`* text=auto eol=lf`) so the patch applies
+byte-for-byte on Windows checkouts as well.
+
 ## Verifier
 
 ```
