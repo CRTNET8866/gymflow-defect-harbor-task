@@ -35,8 +35,6 @@ class AppState extends ChangeNotifier {
     if (items.isEmpty) {
       return false;
     }
-    // DEFECT 3: removes the record with the greatest date instead of the
-    // most recently added one.
     var latest = items.first;
     for (final item in items) {
       if (item.date.isAfter(latest.date)) {

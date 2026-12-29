@@ -31,12 +31,8 @@ class AttendanceStats {
     return best;
   }
 
-  // NOTE: the three members below contain the seeded defects for the
-  // defect-fix variant (see instruction.md).
-
   /// The Monday 00:00 of the week containing [date].
   static DateTime _weekStart(DateTime date) {
-    // DEFECT 1: starts weeks on Sunday instead of Monday.
     final day = DateTime(date.year, date.month, date.day);
     final offset = day.weekday % 7; // Sunday -> 0, Monday -> 1
     return day.subtract(Duration(days: offset));
@@ -67,7 +63,6 @@ class AttendanceStats {
     final fromDay = from == null ? null : DateTime(from.year, from.month, from.day);
     final toDay = to == null ? null : DateTime(to.year, to.month, to.day);
     return items.where((item) {
-      // DEFECT 2: substring match instead of exact match.
       if (tag != null && !item.tag.toLowerCase().contains(tag.toLowerCase())) {
         return false;
       }

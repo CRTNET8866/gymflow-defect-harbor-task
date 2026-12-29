@@ -26,6 +26,9 @@ ClawHunt brief **"B5 缺陷修复·Flutter 移动端·专家·#09771"** (problem
 3. **Undo** — `AppState.undoLastCheckIn` removes the record with the greatest
    date instead of the most recently added record.
 
+The defects are not marked in the shipped code; `instruction.md` gives the
+symptoms and the expected behaviour only.
+
 Baseline: `flutter analyze --fatal-infos` is clean; 9/9 baseline tests pass; the
 verifier's 5 targeted cases fail (as designed) until the defects are fixed.
 

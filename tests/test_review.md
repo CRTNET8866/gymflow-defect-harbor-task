@@ -18,9 +18,10 @@ Date: 2026-12-29.
 
 ## Notes
 
-- The 3 defects are marked with `// DEFECT n:` comments in the baseline code so the
-  authoring history is clear; the solver-facing `instruction.md` never mentions those
-  comments or the fix, and a solver could find the sites by reading the symptoms.
+- The 3 defects are **not** marked with comments in the baseline code shipped to the
+  solver (the earlier `// DEFECT n:` markers were removed before publication), so a
+  solver must locate the three sites from the symptoms in `instruction.md` alone. The
+  private authoring copy in `work/defect_base/` keeps the markers.
 - Baseline failing cases: 5 (streak boundary, inactive week for the Sunday-start
   scheme, exact tag filter, case filter, undo last-added). All other 28 pass on the
   baseline, which is why the mutation matrix explicitly checks the 5 failures.
